@@ -1,0 +1,120 @@
+local TweenService = game:GetService("TweenService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local UpdateProfile = ReplicatedStorage.Remotes.UpdateProfile
+
+local player = game.Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "CustomGui"
+screenGui.ResetOnSpawn = false
+screenGui.Parent = playerGui
+
+local toggleButton = Instance.new("TextButton")
+toggleButton.Size = UDim2.new(0, 60, 0, 30)
+toggleButton.Position = UDim2.new(0, 10, 0, 25)
+toggleButton.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+toggleButton.Text = "≡"
+toggleButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+toggleButton.Font = Enum.Font.GothamBold
+toggleButton.TextSize = 20
+toggleButton.Parent = screenGui
+
+local dragToggle = Instance.new("TextButton")
+dragToggle.Size = UDim2.new(0, 60, 0, 20)
+dragToggle.Position = UDim2.new(0, 10, 0, 0)
+dragToggle.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+dragToggle.Text = "Block"
+dragToggle.TextColor3 = Color3.fromRGB(255, 255, 255)
+dragToggle.Font = Enum.Font.Gotham
+dragToggle.TextSize = 12
+dragToggle.Parent = screenGui
+
+local mainFrame = Instance.new("Frame")
+mainFrame.Size = UDim2.new(0, 400, 0, 260)
+mainFrame.Position = UDim2.new(0.5, -200, 0.5, -130)
+mainFrame.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+mainFrame.Visible = false
+mainFrame.Active = true
+mainFrame.Draggable = true
+mainFrame.Parent = screenGui
+
+local stroke = Instance.new("UIStroke", mainFrame)
+stroke.Thickness = 1.5
+stroke.Color = Color3.fromRGB(255, 255, 255)
+stroke.Transparency = 0.2
+
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0, 40)
+title.Text = "ByShido"
+title.BackgroundTransparency = 1
+title.TextColor3 = Color3.fromRGB(255, 255, 255)
+title.Font = Enum.Font.GothamBold
+title.TextSize = 24
+title.Position = UDim2.new(0, 0, 0, 0)
+title.Parent = mainFrame
+
+local separator = Instance.new("Frame")
+separator.Size = UDim2.new(1, -20, 0, 2)
+separator.Position = UDim2.new(0, 10, 0, 42)
+separator.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+separator.BorderSizePixel = 0
+separator.Parent = mainFrame
+
+local infButton = Instance.new("TextButton")
+infButton.Size = UDim2.new(0, 150, 0, 40)
+infButton.Position = UDim2.new(0.5, -75, 0, 70)
+infButton.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+infButton.Text = "INF"
+infButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+infButton.Font = Enum.Font.GothamBold
+infButton.TextSize = 18
+infButton.Parent = mainFrame
+
+local isDraggable = true
+
+dragToggle.MouseButton1Click:Connect(function()
+	isDraggable = not isDraggable
+	mainFrame.Draggable = isDraggable
+	dragToggle.Text = isDraggable and "Block" or "Unblock"
+end)
+
+local isOpen = false
+
+toggleButton.MouseButton1Click:Connect(function()
+	if not isOpen then
+		isOpen = true
+		mainFrame.Visible = true
+		mainFrame.Position = UDim2.new(0.5, -200, 0.5, -180)
+		mainFrame.Size = UDim2.new(0, 380, 0, 230)
+		mainFrame.BackgroundTransparency = 1
+		mainFrame.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+
+		TweenService:Create(mainFrame, TweenInfo.new(0.4, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+			BackgroundTransparency = 0,
+			BackgroundColor3 = Color3.fromRGB(20, 20, 20),
+			Position = UDim2.new(0.5, -200, 0.5, -130),
+			Size = UDim2.new(0, 400, 0, 260)
+		}):Play()
+	else
+		isOpen = false
+		mainFrame.Visible = false
+	end
+end)
+
+infButton.MouseButton1Click:Connect(function()
+	UpdateProfile:FireServer({
+		FurthestReached = 4418818810895944188188108958484441881881089594418818810895936071872768193607187244184418818810895944188188108959360718727441881881089594418818810895936071872744188188108959441881881089593607187278188108959441881881089441881881089594418818810895944188188108959441881881089593607187274418818810895944188188108959360718727441881881089594418818810895936071872744188188108959441881881089593607187274418818810895944188188108959360718727360718727593607187272227,
+		LastPaid = 0,
+		CurrentSubcheckpoint = 1,
+		NextPay = 4418818810895944188188108944188188108959441881881089593607187275936071872222564418844188188108959441881881089594418818810895936071872744188188108959441881881089593607187274418818810895944188188108959360718727441881881089594418818810895936071872744188188108959360718727441881881089594418818810895936071872718810895944188441881881089594418818810895936071872718810895936071872746947,
+		LastPosition = CFrame.new(2769, 17, -1724, -0, -0, -1, 0, 1, -0, 1, -0, -0),
+		UnlockedCheckpoints = { ["1"] = true },
+		Speedrun = 0,
+		CurrentCheckpoint = 7,
+		GoingBackward = false,
+		DistanceTravelled = 441881881089594418818810895936071872227,
+		SpeedrunEnabled = false
+	})
+end)
