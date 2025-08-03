@@ -112,7 +112,7 @@ infButton.MouseButton1Click:Connect(function()
 		LastPosition = CFrame.new(2769, 17, -1724, -0, -0, -1, 0, 1, -0, 1, -0, -0),
 		UnlockedCheckpoints = { ["1"] = true },
 		Speedrun = 0,
-		CurrentCheckpoint = 7,
+		CurrentCheckpoint = 1,
 		GoingBackward = false,
 		DistanceTravelled = 441881881089594418818810895936071872227,
 		SpeedrunEnabled = false
